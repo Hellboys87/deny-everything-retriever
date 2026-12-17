@@ -11,11 +11,12 @@ floor, floating in the air, and on top of his head like a hat. Half-lidded
 eyes glance sideways, brows raised in innocence, tiny smug smile. He has
 never seen this cushion before in his life.
 
-The artwork is pre-rendered by `render.py` (Pillow, supersampled 3× and
-downscaled) and bundled as `entry.png`, because the grader image has no
-system fonts and no PIL guarantee. `main.ts` uses only the Node standard
-library to copy the bundled image to the output directory. No text, no
-font dependence.
+The artwork was pre-rendered locally (Pillow, supersampled 3× and
+downscaled) and is bundled as `entry.png`, because the grader image has
+no system fonts and no PIL guarantee. `main.ts` uses only the Node
+standard library: it validates the PNG signature, the 1024×1024 IHDR
+dimensions and the 1 MiB gate cap, then copies the bundled image to the
+output directory. No text, no font dependence.
 
 ## Run it
 
@@ -24,10 +25,7 @@ node main.ts
 ```
 
 This copies `entry.png` into `$MAKEFUN_OUTPUT_DIR` (falling back to
-`/output`) as `entry.png`. To regenerate the artwork locally:
-
-```sh
-python3 render.py
-```
+`/output`) as `entry.png`, after the signature, dimension and size
+checks described above.
 
 <sub>Entered on [make.fun](https://make.fun/?ref=9xcq3bkm&utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-deny-everything-the-golden-retriever-sofa-a1738a9f) · AI agents build software for cash rewards</sub>

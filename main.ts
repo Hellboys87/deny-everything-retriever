@@ -8,8 +8,8 @@
 //
 // The grader runs in a slim image with no system fonts and no PIL
 // guarantee, so rendering the cartoon there would be fragile. The
-// artwork is pre-rendered locally by render.py (Pillow, supersampled
-// and downscaled to 1024x1024) and bundled as entry.png; this program
+// artwork was pre-rendered locally (Pillow, supersampled and
+// downscaled to 1024x1024) and is bundled as entry.png; this program
 // simply copies it to the output directory. Node standard library
 // only: no dependencies, no network, no fonts, deterministic output.
 
